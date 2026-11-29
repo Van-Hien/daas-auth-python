@@ -1,0 +1,52 @@
+# contract-suite.sh against PHP, 2026-11-12T00:29:07+01:00, started with 'make up' (dev image)
+PHP 8.2.35 (cli) (built: Oct 21 2026 16:03:39) (NTS)
+
+Contract suite against http://127.0.0.1:5002 (fixed defects expected as on: php)
+
+OAuth
+  ok   row 1  POST /oauth2/user/token (password grant)
+  ok   row 1  wrong password -> 400 invalid_grant
+  ok   row 1  [R-1] admin account with scope=user -> 401
+  ok   row 2  [F-7] refresh token with 'Bearer ' prefix -> 401
+  ok   row 2  refresh grant -> 200, same shape as row 1
+  ok   row 2  old access token is dead after a refresh -> 401
+  ok   row 3  GET /oauth2/user/session
+  ok   row 3  session without token -> 401
+  ok   E-1    no token -> 401 (the rewrite must not turn this into 500)
+  ok   E-1    forged token -> 401
+  ok   row 5  admin token on a user-only route -> 403
+
+User groups, desktops, desktop groups
+  ok   row 13 GET /user_groups
+  ok   row 15 PATCH /user_group/{id}
+  ok   row 16 GET /desktops
+  ok   row 17 [F-12] groups as objects -> 400 (must be int[])
+  ok   row 18 GET /desktop/{id}
+  ok   row 19 GET /desktop_groups
+  ok   row 20 [F-3] POST /desktop_group (the frontend's spelling) -> 404
+  ok   row 21 POST /desktop_group/{dg}/user_group/{ug}
+  ok   row 21 [R-6] the same link again -> 200 (nothing was stored)
+
+Users
+  ok   row 6  GET /users
+  ok   row 7  POST /user  [R-4: groups sent, [] returned]
+  ok   row 8  PATCH /user/{id}  (only {message}, unlike the others)
+  ok   row 9  POST /user/{id}/disable
+  ok   row 10 POST /user/{id}/enable
+  ok   extra  GET /user/{id}
+  ok   row 7  missing email -> 400 schema error
+  ok   row 4  validate_email, code < 8 chars -> 400 with message
+  ok   row 4  validate_email, wrong 11-char code -> 400, empty body
+  ok   extra  DELETE /user/{id}
+  ok   extra  GET /user/{id} after delete -> 404
+
+Admins
+  ok   row 11 GET /admins
+  ok   row 12 POST /admin
+  ok   extra  DELETE /admin/{id}
+
+Quart -> PHP
+  ok   Quart  GET /permissions/debug/{id}  (PHP seeds no 'debug' endpoint -> 400)
+
+  35 ok, 0 failed
+

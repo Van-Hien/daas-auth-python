@@ -1,0 +1,110 @@
+perf-load  2026-11-09 14:26:38 CET  php session  BASE=http://127.0.0.1:5002  client wrk  series=compare-2026-11-09_133652  label=round-1
+levels  1 2 4 8 16 32 64  20s per level  (wrk debian/4.1.0-3+b2, HTTP/1.1, Connection: close)
+host    pve  kernel 6.8.12-30-pve  8 CPUs  run took 167s
+before  4834 of 9270 MiB available, load 2.00 4.04 4.91
+after   4560 of 9270 MiB available, load 26.60 10.23 6.86
+target
+  [1] container daas-auth-php-apache-release-test-1  image daas-auth-php-release:latest 7ee927f79477  php 8.2.35  opcache on  xdebug off
+  [2] container daas-auth-php-cron-release-test-1  image daas-auth-php-release:latest 7ee927f79477  php 8.2.35  opcache on  xdebug off
+  [3] container daas-auth-php-mail-queue-release-test-1  image daas-auth-php-php:latest c878f66a0a55  php 8.2.35  opcache on  xdebug on
+  [4] container daas-auth-php-mariadb-dev-1  image daas-auth-php-mariadb:latest 9870419e2f81
+fresh start  backend and database restarted at 14:26:31, login worked after 2s
+RAM at rest  185.9 MiB (mean of 26 samples over 5s, 0 failed reads)
+  per part   [1] 29.9  [2] 34.5  [3] 22.0  [4] 99.5  
+RAM after    526.1 MiB (mean of 26 samples over 5s after the last level, 0 failed reads)
+  per part   [1] 358.3  [2] 34.6  [3] 22.0  [4] 111.1  
+logins sent  1, from 2026-11-09 13:26:38 to 2026-11-09 13:29:25 UTC (to find their activity_log rows)
+
+   c     ok errors    req/s     mean      p50      p95      p99  c est  RAM peak  CPU/req
+   1    676      0     33.6     29.5     28.8     35.0     40.6    1.0     208.0    30.24
+   2   1235      0     61.5     32.3     31.7     40.1     47.0    2.0     213.7    32.56
+   4   2093      0    104.4     38.1     36.8     48.4     63.8    4.0     226.1    37.68
+   8   2946      0    146.9     54.1     50.1     80.1    102.2    7.9     240.6    43.42
+  16   3032      0    151.4    105.5    102.4    169.6    219.7   16.0     294.1    44.94
+  32   2988      0    148.9    213.2    209.2    336.9    416.0   31.7     347.6    46.25
+  64   2982      0    148.7    424.7    423.9    666.8    795.1   63.2     587.8    46.74
+(times in ms, RAM in MiB since the fresh start, CPU ms per answer, all parts;
+ c est = req/s x mean, should be close to c)
+
+# every level: c n complete ok errors req/s mean p50 p95 p99 c_est ram_peak ram_parts_peak cpu_ms_per_req cpu_parts_ms samples failed_reads client_exit
+1	676	676	676	0	33.6	29.5	28.8	35.0	40.6	1.0	208.0	50.7,34.5,22.0,101.5	30.24	27.73,0.02,0.12,2.38	101	0	0
+2	1235	1235	1235	0	61.5	32.3	31.7	40.1	47.0	2.0	213.7	55.2,34.5,22.0,102.5	32.56	30.51,0.00,0.07,1.98	101	0	0
+4	2093	2093	2093	0	104.4	38.1	36.8	48.4	63.8	4.0	226.1	68.0,34.5,22.0,102.1	37.68	35.70,0.00,0.05,1.93	101	0	0
+8	2946	2946	2946	0	146.9	54.1	50.1	80.1	102.2	7.9	240.6	81.0,34.6,22.0,103.6	43.42	41.41,0.00,0.03,1.97	101	0	0
+16	3032	3032	3032	0	151.4	105.5	102.4	169.6	219.7	16.0	294.1	134.0,34.6,22.0,104.6	44.94	42.74,0.00,0.03,2.17	101	0	0
+32	2988	2988	2988	0	148.9	213.2	209.2	336.9	416.0	31.7	347.6	182.3,34.6,22.0,109.2	46.25	43.88,0.00,0.03,2.33	101	0	0
+64	2982	2982	2982	0	148.7	424.7	423.9	666.8	795.1	63.2	587.8	421.9,34.6,22.0,113.6	46.74	44.42,0.00,0.03,2.28	101	0	0
+
+# the client's messages per level
+### wrk  session  c=1  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  1 threads and 1 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    29.47ms    3.02ms  62.49ms   79.76%
+    Req/Sec    33.66      5.06    40.00     60.00%
+  676 requests in 20.09s, 202.89KB read
+Requests/sec:     33.64
+Transfer/sec:     10.10KB
+
+### wrk  session  c=2  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  2 threads and 2 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    32.32ms    4.06ms  56.60ms   71.66%
+    Req/Sec    30.74      5.08    40.00     73.75%
+  1235 requests in 20.09s, 370.26KB read
+Requests/sec:     61.46
+Transfer/sec:     18.43KB
+
+### wrk  session  c=4  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  4 threads and 4 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    38.07ms    6.94ms 111.99ms   82.23%
+    Req/Sec    26.07      5.31    40.00     62.44%
+  2093 requests in 20.04s, 627.49KB read
+Requests/sec:    104.42
+Transfer/sec:     31.31KB
+
+### wrk  session  c=8  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  4 threads and 8 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    54.10ms   13.27ms 159.71ms   80.64%
+    Req/Sec    36.71      8.35    60.00     77.15%
+  2946 requests in 20.05s, 0.86MB read
+Requests/sec:    146.92
+Transfer/sec:     44.05KB
+
+### wrk  session  c=16  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  4 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   105.51ms   37.38ms 322.00ms   71.21%
+    Req/Sec    37.88     11.47    70.00     67.64%
+  3032 requests in 20.03s, 0.89MB read
+Requests/sec:    151.41
+Transfer/sec:     45.39KB
+
+### wrk  session  c=32  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  4 threads and 32 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   213.17ms   71.71ms 564.52ms   71.11%
+    Req/Sec    37.48     15.21    80.00     64.57%
+  2988 requests in 20.06s, 0.88MB read
+Requests/sec:    148.93
+Transfer/sec:     44.66KB
+
+### wrk  session  c=64  exit 0
+Running 20s test @ http://127.0.0.1:5002/oauth2/user/session
+  4 threads and 64 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   424.70ms  148.02ms   1.08s    69.42%
+    Req/Sec    37.56     17.86    90.00     68.18%
+  2982 requests in 20.05s, 0.87MB read
+Requests/sec:    148.71
+Transfer/sec:     44.62KB
+
+
+# wrk prints no single requests; its summary per level is in the rows above

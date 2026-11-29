@@ -1,0 +1,54 @@
+
+Contract suite against http://127.0.0.1:5003 (fixed defects expected as on: rewrite)
+
+[2mOAuth[0m
+  [32mok  [0m row 1  POST /oauth2/user/token (password grant)
+  [32mok  [0m row 1  [RFC] wrong password -> 400 invalid_grant
+  [32mok  [0m row 1  [R-1 fixed] admin account with scope=user -> 400 invalid_scope
+  [32mok  [0m row 2  [F-7][RFC] refresh token with 'Bearer ' prefix -> 400 invalid_grant
+  [32mok  [0m row 2  refresh grant -> 200, same shape as row 1
+  [32mok  [0m row 2  [RFC] old access token is dead after a refresh -> 401 invalid_token
+  [32mok  [0m row 3  GET /oauth2/user/session
+  [32mok  [0m row 3  [RFC] session without token -> 401, no error code
+  [32mok  [0m E-1    [RFC] no token -> 401, no error code (not 500)
+  [32mok  [0m E-1    [RFC] forged token -> 401 invalid_token
+  [32mok  [0m row 5  [RFC] admin token on a user-only route -> 403 insufficient_scope
+
+[2mUser groups, desktops, desktop groups[0m
+  [32mok  [0m row 13 GET /user_groups
+  [32mok  [0m row 15 PATCH /user_group/{id}
+  [32mok  [0m row 16 GET /desktops
+  [32mok  [0m row 17 [F-12][RFC] groups as objects -> 400 problem (must be int[])
+  [32mok  [0m row 18 GET /desktop/{id}
+  [32mok  [0m row 19 GET /desktop_groups
+  [32mok  [0m row 20 [F-3 fixed] POST /desktop_group (the frontend's spelling)
+  [32mok  [0m extra  DELETE /desktop_group/{id}
+  [32mok  [0m row 21 POST /desktop_group/{dg}/user_group/{ug}
+  [32mok  [0m row 21 [R-6 fixed] the same link again -> 409 problem
+  [32mok  [0m extra  DELETE /desktop_group/{dg}/user_group/{ug}
+  [32mok  [0m row 17 [R-3 fixed] POST /desktop, groups stored
+  [32mok  [0m extra  DELETE /desktop/{id}
+
+[2mUsers[0m
+  [32mok  [0m row 6  GET /users
+  [32mok  [0m row 7  [R-4 fixed] POST /user, groups stored
+  [32mok  [0m row 8  PATCH /user/{id}  (only {message}, unlike the others)
+  [32mok  [0m row 9  POST /user/{id}/disable
+  [32mok  [0m row 10 POST /user/{id}/enable
+  [32mok  [0m extra  GET /user/{id}
+  [32mok  [0m row 7  [RFC] missing email -> 400 problem
+  [32mok  [0m row 4  [RFC] validate_email, code < 8 chars -> 400 problem
+  [32mok  [0m row 4  validate_email, wrong 11-char code -> 400, empty body
+  [32mok  [0m extra  DELETE /user/{id}
+  [32mok  [0m extra  [RFC] GET /user/{id} after delete -> 404 problem
+
+[2mAdmins[0m
+  [32mok  [0m row 11 GET /admins
+  [32mok  [0m row 12 POST /admin
+  [32mok  [0m extra  DELETE /admin/{id}
+
+[2mQuart -> PHP[0m
+  [32mok  [0m Quart  [RFC] GET /permissions/debug/{id} -> 400 problem (no function has a permission)
+
+  [32m39 ok, 0 failed[0m
+
