@@ -43,5 +43,5 @@ For publication, hard-coded host paths and target addresses from the measurement
 ## Result Files (`results/`)
 
 - `contract-suite-php-2026-11-12.txt` (`35 ok, 0 failed`) and `contract-suite-python-v1.0.1.txt` (`39 ok, 0 failed`, raw terminal output including ANSI color escapes) — support **Section 4.4** and **Section 5.1, Table 5.2 (`tab:Bew_Vertrag`)**.
-- `compare.tsv` and `runs.tsv` (series `compare-2026-11-09_133652`, 4 interleaved rounds per tool, 32 blocks / 224 steps, 0 errors) — support **Section 5.4** and **Figures 5.1–5.3 (`fig:Bew_DurchsatzSitzung`, `fig:Bew_DurchsatzAnmeldung`, `fig:Bew_Speicher`)**.
-- Raw per-block `.log` files and redacted `.har` browser recordings (Appendix A, Table A.4) are available from the author on request.
+- `perf-load-run2/compare.tsv`, `perf-load-run2/runs.tsv`, `perf-load-run2/compare-2026-11-09_133652.log`, and the 32 per-block `.log` files in `perf-load-run2/` (series `compare-2026-11-09_133652`, 4 interleaved rounds per tool, 32 blocks / 224 steps, 0 errors) — support **Section 5.4** and **Figures 5.1–5.3 (`fig:Bew_DurchsatzSitzung`, `fig:Bew_DurchsatzAnmeldung`, `fig:Bew_Speicher`)**.
+- Redacted `.har` browser recordings (Appendix A, Table A.4) and logs from earlier calibration/discarded runs are available from the author on request.
