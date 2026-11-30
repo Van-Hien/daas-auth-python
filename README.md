@@ -2,7 +2,7 @@
 
 **OAuth2 authentication and authorization for DESIGN DaaS, in Python (FastAPI). A drop-in replacement for the PHP auth backend.**
 
-daas-auth is an HTTP service on `127.0.0.1:5003`. It keeps the paths, status codes and JSON shapes of the PHP backend it replaces, so the orchestrator (`design-daas`) and the frontend (`design-daas-application-frontend`) work with it unchanged.
+daas-auth is an HTTP service on `127.0.0.1:5003`. It keeps the paths, status codes and JSON shapes of the PHP backend it replaces, so the orchestrator (`design-daas`) and the frontend (`design-daas-application-frontend`) work with it with some changes.
 
 ## Features
 
